@@ -1,14 +1,18 @@
 {
   "name": "medigen-telegram-bot-netlify",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Medigen Telegram bot backend for Netlify Functions with Neon Postgres",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
     "@netlify/functions": "^3.1.10"
+  },
+  "scripts": {
+    "build": "node --check netlify/functions/telegram-webhook.mjs && node --check netlify/functions/maintenance.mjs",
+    "test": "npm run build"
   }
 }
